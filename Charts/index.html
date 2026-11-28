@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comparación lado a lado de Chart.js y ApexCharts usando exactamente los mismos datos: barras, líneas, dona, radar, área apilada y dispersión.">
+  <title>Chart.js vs ApexCharts · Comparación con los mismos datos</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1526'/%3E%3Crect x='12' y='34' width='10' height='18' rx='2' fill='%23818cf8'/%3E%3Crect x='27' y='24' width='10' height='28' rx='2' fill='%2322d3ee'/%3E%3Crect x='42' y='14' width='10' height='38' rx='2' fill='%23fbbf24'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <div class="contenedor">
+      <p class="eyebrow">Proyecto · Visualización de datos</p>
+      <h1>Chart.js <span class="vs">vs</span> <span class="gradiente">ApexCharts</span></h1>
+      <p class="subtitulo">
+        Seis tipos de gráfica construidos dos veces con exactamente los mismos datos.
+        Cada par usa la misma fuente JSON, la misma paleta y las mismas etiquetas para que
+        la comparación sea directa.
+      </p>
+      <div class="chips">
+        <span class="chip"><strong>6</strong> tipos de gráfica</span>
+        <span class="chip"><strong>12</strong> gráficas en total</span>
+        <span class="chip"><strong>1</strong> archivo JSON compartido</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="navegacion" aria-label="Índice de gráficas">
+    <div class="contenedor navegacion__interior">
+      <a href="#barras">01 · Barras</a>
+      <a href="#lineas">02 · Líneas</a>
+      <a href="#dona">03 · Dona</a>
+      <a href="#radar">04 · Radar</a>
+      <a href="#area">05 · Área apilada</a>
+      <a href="#dispersion">06 · Dispersión</a>
+    </div>
+  </nav>
+
+  <main class="contenedor">
+
+    <div id="aviso-error" class="aviso-error" role="alert" hidden></div>
+
+    <!-- 01 · BARRAS -->
+    <section id="barras" class="comparativa">
+      <header class="comparativa__encabezado">
+        <span class="numero">01</span>
+        <div class="comparativa__texto">
+          <h2>Barras agrupadas</h2>
+          <p>Ventas trimestrales en millones de pesos para tres líneas de producto. Las barras se agrupan por categoría en ambas librerías.</p>
+        </div>
+        <span class="sello">1:1 · mismos datos</span>
+      </header>
+
+      <div class="grid-graficas">
+        <article class="tarjeta">
+          <header class="tarjeta__cabecera">
+            <span class="marca marca--chartjs">Chart.js</span>
+            <span class="version">v4.6.1</span>
+          </header>
+          <div class="grafica"><canvas id="cj-barras" aria-label="Gráfica de barras agrupadas con Chart.js"></canvas></div>
+          <footer class="tarjeta__pie">Datos: <code>barras.labels</code> · <code>barras.series</code></footer>
+        </article>
+
+        <article class="tarjeta">
+          <header class="tarjeta__cabecera">
+            <span class="marca marca--apex">ApexCharts</span>
+            <span class="version">v4.7.0</span>
+          </header>
+          <div class="grafica" id="ap-barras" aria-label="Gráfica de barras agrupadas con ApexCharts"></div>
+          <footer class="tarjeta__pie">Datos: <code>barras.labels</code> · <code>barras.series</code></footer>
+        </article>
+      </div>
+
+      <details class="tabla-datos">
+        <summary>Ver tabla de datos compartidos</summary>
+        <div class="tabla-datos__cuerpo" data-tabla="barras"></div>
+      </details>
+    </section>
+
+    <!-- 02 · LÍNEAS -->
+    <section id="lineas" class="comparativa">
+      <header class="comparativa__encabezado">
+        <span class="numero">02</span>
+        <div class="comparativa__texto">
+          <h2>Líneas</h2>
+          <p>Evolución mensual de visitas en miles para dos años consecutivos. Ambas librerías suavizan la curva y muestran los puntos de cada mes.</p>
+        </div>
+        <span class="sello">1:1 · mismos datos</span>
+      </header>
+
+      <div class="grid-graficas">
+        <article class="tarjeta">
+          <header class="tarjeta__cabecera">
+            <span class="marca marca--chartjs">Chart.js</span>
+            <span class="version">v4.6.1</span>
+          </header>
+          <div class="grafica"><canvas id="cj-lineas" aria-label="Gráfica de líneas con Chart.js"></canvas></div>
+          <footer class="tarjeta__pie">Datos: <code>lineas.labels</code> · <code>lineas.series</code></footer>
+        </article>
+
+        <article class="tarjeta">
+          <header class="tarjeta__cabecera">
+            <span class="marca marca--apex">ApexCharts</span>
+            <span class="version">v4.7.0</span>
+          </header>
+          <div class="grafica" id="ap-lineas" aria-label="Gráfica de líneas con ApexCharts"></div>
+          <footer class="tarjeta__pie">Datos: <code>lineas.labels</code> · <code>lineas.series</code></footer>
+        </article>
+      </div>
+
+      <details class="tabla-datos">
+        <summary>Ver tabla de datos compartidos</summary>
+        <div class="tabla-datos__cuerpo" data-tabla="lineas"></div>
+      </details>
+    </section>
+
+    <!-- 03 · DONA -->
+    <section id="dona" class="comparativa">
+      <header class="comparativa__encabezado">
+        <span class="numero">03</span>
+        <div class="comparativa__texto">
+          <h2>Dona</h2>
+          <p>Distribución de usuarios por tipo de dispositivo. Chart.js usa el tipo <em>doughnut</em> y ApexCharts el tipo <em>donut</em>: mismo hueco, mismos porcentajes.</p>
+        </div>
+        <span class="sello">1:1 · mismos datos</span>
+      </header>
+
+      <div class="grid-graficas">
+        <article class="tarjeta">
+          <header class="tarjeta__cabecera">
+            <span class="marca marca--chartjs">Chart.js</span>
+            <span class="version">v4.6.1</span>
+          </header>
+          <div class="grafica"><canvas id="cj-dona" aria-label="Gráfica de dona con Chart.js"></canvas></div>
+          <footer class="tarjeta__pie">Datos: <code>dona.labels</code> · <code>dona.valores</code></footer>
+        </article>
+
+        <article class="tarjeta">
+          <header class="tarjeta__cabecera">
+            <span class="marca marca--apex">ApexCharts</span>
+            <span class="version">v4.7.0</span>
+          </header>
+          <div class="grafica" id="ap-dona" aria-label="Gráfica de dona con ApexCharts"></div>
+          <footer class="tarjeta__pie">Datos: <code>dona.labels</code> · <code>dona.valores</code></footer>
+        </article>
+      </div>
+
+      <details class="tabla-datos">
+        <summary>Ver tabla de datos compartidos</summary>
+        <div class="tabla-datos__cuerpo" data-tabla="dona"></div>
+      </details>
+    </section>
+
+    <!-- 04 · RADAR -->
+    <section id="radar" class="comparativa">
+      <header class="comparativa__encabezado">
+        <span class="numero">04</span>
+        <div class="comparativa__texto">
+          <h2>Radar</h2>
+          <p>Puntaje de dos equipos en seis dimensiones, de 0 a 100. La escala y los polígonos son equivalentes en las dos librerías.</p>
+        </div>
+        <span class="sello">1:1 · mismos datos</span>
+      </header>
+
+      <div class="grid-graficas">
+        <article class="tarjeta">
+          <header class="tarjeta__cabecera">
+            <span class="marca marca--chartjs">Chart.js</span>
+            <span class="version">v4.6.1</span>
+          </header>
+          <div class="grafica"><canvas id="cj-radar" aria-label="Gráfica de radar con Chart.js"></canvas></div>
+          <footer class="tarjeta__pie">Datos: <code>radar.labels</code> · <code>radar.series</code></footer>
+        </article>
+
+        <article class="tarjeta">
+          <header class="tarjeta__cabecera">
+            <span class="marca marca--apex">ApexCharts</span>
+            <span class="version">v4.7.0</span>
+          </header>
+          <div class="grafica" id="ap-radar" aria-label="Gráfica de radar con ApexCharts"></div>
+          <footer class="tarjeta__pie">Datos: <code>radar.labels</code> · <code>radar.series</code></footer>
+        </article>
+      </div>
+
+      <details class="tabla-datos">
+        <summary>Ver tabla de datos compartidos</summary>
+        <div class="tabla-datos__cuerpo" data-tabla="radar"></div>
+      </details>
+    </section>
+
+    <!-- 05 · ÁREA APILADA -->
+    <section id="area" class="comparativa">
+      <header class="comparativa__encabezado">
+        <span class="numero">05</span>
+        <div class="comparativa__texto">
+          <h2>Área apilada</h2>
+          <p>Fuentes de tráfico mensuales apiladas en miles de visitas. Se comparan cuatro series con relleno degradado y curvas suavizadas.</p>
+        </div>
+        <span class="sello">1:1 · mismos datos</span>
+      </header>
+
+      <div class="grid-graficas">
+        <article class="tarjeta">
+          <header class="tarjeta__cabecera">
+            <span class="marca marca--chartjs">Chart.js</span>
+            <span class="version">v4.6.1</span>
+          </header>
+          <div class="grafica"><canvas id="cj-area" aria-label="Gráfica de área apilada con Chart.js"></canvas></div>
+          <footer class="tarjeta__pie">Datos: <code>area.labels</code> · <code>area.series</code></footer>
+        </article>
+
+        <article class="tarjeta">
+          <header class="tarjeta__cabecera">
+            <span class="marca marca--apex">ApexCharts</span>
+            <span class="version">v4.7.0</span>
+          </header>
+          <div class="grafica" id="ap-area" aria-label="Gráfica de área apilada con ApexCharts"></div>
+          <footer class="tarjeta__pie">Datos: <code>area.labels</code> · <code>area.series</code></footer>
+        </article>
+      </div>
+
+      <details class="tabla-datos">
+        <summary>Ver tabla de datos compartidos</summary>
+        <div class="tabla-datos__cuerpo" data-tabla="area"></div>
+      </details>
+    </section>
+
+    <!-- 06 · DISPERSIÓN -->
+    <section id="dispersion" class="comparativa">
+      <header class="comparativa__encabezado">
+        <span class="numero">06</span>
+        <div class="comparativa__texto">
+          <h2>Dispersión</h2>
+          <p>Relación entre precio y satisfacción para dos líneas de producto, con diez puntos cada una. Mismos pares <code>x/y</code> en ambas gráficas.</p>
+        </div>
+        <span class="sello">1:1 · mismos datos</span>
+      </header>
+
+      <div class="grid-graficas">
+        <article class="tarjeta">
+          <header class="tarjeta__cabecera">
+            <span class="marca marca--chartjs">Chart.js</span>
+            <span class="version">v4.6.1</span>
+          </header>
+          <div class="grafica"><canvas id="cj-dispersion" aria-label="Gráfica de dispersión con Chart.js"></canvas></div>
+          <footer class="tarjeta__pie">Datos: <code>dispersion.series[].puntos</code></footer>
+        </article>
+
+        <article class="tarjeta">
+          <header class="tarjeta__cabecera">
+            <span class="marca marca--apex">ApexCharts</span>
+            <span class="version">v4.7.0</span>
+          </header>
+          <div class="grafica" id="ap-dispersion" aria-label="Gráfica de dispersión con ApexCharts"></div>
+          <footer class="tarjeta__pie">Datos: <code>dispersion.series[].puntos</code></footer>
+        </article>
+      </div>
+
+      <details class="tabla-datos">
+        <summary>Ver tabla de datos compartidos</summary>
+        <div class="tabla-datos__cuerpo" data-tabla="dispersion"></div>
+      </details>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__interior">
+      <p>Datos genéricos con fines demostrativos · Chart.js 4.6.1 · ApexCharts 4.7.0</p>
+      <p>Para leer <code>data/charts-data.json</code> sirve la carpeta con un servidor local (ver README).</p>
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/apexcharts@4.7.0/dist/apexcharts.min.js"></script>
+  <script defer src="js/chartjs-charts.js"></script>
+  <script defer src="js/apexcharts-charts.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
